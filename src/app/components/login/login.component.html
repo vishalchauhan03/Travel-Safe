@@ -1,0 +1,93 @@
+<!-- <img src="/images/backimg.webp" alt="Background" class="background-image"> -->
+
+<app-header></app-header>
+
+<div class="login-page">
+
+    <div class="left-image">
+
+        <img src="/images/backk.webp" alt="Background" class="background-image">
+
+    </div>
+
+    <div class="login-card">
+
+        <!-- <div class="brand-section">
+
+            <h1 class="brand-logo">
+                AirPass<span class="brand-dot">.</span>
+            </h1>
+
+        </div> -->
+
+        <h2 class="login-title">
+            Login to
+            <span class="airpass-brand">
+
+                AirPass.
+
+            </span>
+        </h2>
+
+        <form [formGroup]="loginForm">
+
+            <div class="input-wrapper">
+
+                <label>Email *</label>
+
+                <input type="email" class="form-control custom-input" formControlName="email"
+                    placeholder="username@domain.com">
+
+                <div class="validation-message">
+                    <span *ngIf="loginForm.get('email')?.touched &&
+                       loginForm.get('email')?.invalid">
+
+                        Please enter a valid email.
+                    </span>
+                </div>
+
+            </div>
+
+
+            <div class="input-wrapper">
+
+                <label>Password *</label>
+
+                <input type="password" class="form-control custom-input" formControlName="password"
+                    placeholder="Password">
+
+                <div class="validation-message">
+                    <span *ngIf="loginForm.get('password')?.touched &&
+                        loginForm.get('password')?.invalid">
+
+                        Password is required.
+                    </span>
+                </div>
+
+            </div>
+
+
+            <div class="login-error">
+
+                <span *ngIf="loginError">
+                    {{ loginError }}
+                </span>
+                
+            </div>
+
+            <div class="login-footer">
+
+                <button type="button" class="btn login-btn" (click)="login()">
+
+                    Sign In
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+<app-footer></app-footer>

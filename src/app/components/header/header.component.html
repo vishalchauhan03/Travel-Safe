@@ -1,0 +1,23 @@
+<div class="top-header">
+
+    <div class="header-left">
+        <img src="images/capge-logo.jpg" alt="Capgemini Logo" class="cg-logo">
+    </div>
+
+    <div class="header-center">
+
+        {{ pageTitle }}
+
+    </div>
+
+    <div class="header-right">
+
+        @if(showLogout) {
+        <button class="btn" (click)="logoutClicked.emit()">
+            Logout
+        </button>
+        }
+
+    </div>
+
+</div>

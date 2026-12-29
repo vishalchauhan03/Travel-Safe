@@ -1,0 +1,109 @@
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header">
+
+            <!-- Success Popup -->
+            <div class="popup-overlay" *ngIf="showPopup">
+                <div class="popup-box">
+
+                    <div *ngIf="popupTitle === 'Success'" class="success-icon">
+                        ✓
+                    </div>
+
+                    <h4> {{popupTitle}} </h4>
+                    <p> {{popupMessage}} </p>
+
+                    <button class="btn btn-primary" (click)="goToDashboard()">
+                        OK
+                    </button>
+                </div>
+            </div>
+
+            <h3 class="fw-bold text-center">
+                {{isEditMode ? 'Edit Travel Request' : 'Create Travel Request'}}
+            </h3>
+        </div>
+
+        <!-- Form Section -->
+        <div class="card-body">
+            <form [formGroup]="requestForm">
+                <div class="mb-3">
+                    <label class="form-label">
+                        Country <span class="text-danger">*</span>
+                    </label>
+
+                    <input class="form-control" formControlName="country">
+                    <div class="text-danger"
+                        *ngIf="requestForm.get('country')?.touched && requestForm.get('country')?.invalid">
+                        Country is required.
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">
+                        Travel Start Date <span class="text-danger">*</span>
+                    </label>
+
+                    <input type="date" class="form-control" formControlName="travelStartDate" [min]="todayDate">
+                    <div class="text-danger"
+                        *ngIf="requestForm.get('travelStartDate')?.touched && requestForm.get('travelStartDate')?.invalid">
+                        Travel Start Date is required.
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">
+                        Travel End Date <span class="text-danger">*</span>
+                    </label>
+
+                    <input type="date" class="form-control" formControlName="travelEndDate"
+                        [min]="requestForm.get('travelStartDate')?.value || todayDate">
+                    <div class="text-danger"
+                        *ngIf="requestForm.get('travelEndDate')?.touched && requestForm.get('travelEndDate')?.invalid">
+                        Travel End Date is required.
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">
+                        Purpose <span class="text-danger">*</span>
+                    </label>
+
+                    <textarea rows="4" class="form-control" formControlName="purpose"></textarea>
+                    <div class="text-danger"
+                        *ngIf="requestForm.get('purpose')?.touched && requestForm.get('purpose')?.invalid">
+                        Purpose is required.
+                    </div>
+                </div>
+
+
+                <div class="mb-3">
+                    <label class="form-label">
+                        Risk Level <span class="text-danger">*</span>
+                    </label>
+
+                    <select class="form-select" formControlName="riskLevel">
+                        <option value="Low"> Low </option>
+                        <option value="Medium"> Medium </option>
+                        <option value="High"> High </option>
+                    </select>
+
+                    <div class="text-danger"
+                        *ngIf="requestForm.get('riskLevel')?.touched && requestForm.get('riskLevel')?.invalid">
+                        Risk Level is required.
+                    </div>
+                </div>
+
+                <!-- Submit / Update Button -->
+                <button type="button" class="btn btn-success" (click)="save()">
+                    {{isEditMode ? 'Update' : 'Submit'}}
+                </button>
+
+                <!-- Back Button -->
+                <button type="button" class="btn btn-secondary ms-2" (click)="back()">
+                    Back
+                </button>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,214 @@
+<app-header [pageTitle]="'Employee Dashboard'" [showLogout]="true" (logoutClicked)="logout()">
+</app-header>
+
+<div class="container mt-4">
+
+    <!-- <div class="row align-items-center mb-4">
+        <div class="col-10 text-center">
+            <h2 class="fw-bold" style="color: black;">
+                Employee Dashboard
+            </h2>
+        </div>
+
+        <div class="col-2 text-end">
+            <button class="btn btn-danger" (click)="logout()">
+                Logout
+            </button>
+        </div>
+    </div> -->
+
+    <!-- Logged-in User Details -->
+    <div class="card-body mb-5 alert alert-info">
+        <div class="row">
+
+            <div class="col-md-3">
+                Welcome
+
+                <strong>{{user?.name}}</strong>
+                ({{user?.role}})
+            </div>
+
+            <div class="col-md-3">
+                <strong>Email:</strong>
+                {{user?.email}}
+            </div>
+
+            <div class="col-md-3">
+                <strong>Employee ID:</strong>
+                {{user?.id}}
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Success/Delete Popup -->
+    <div class="popup-overlay" *ngIf="showPopup">
+        <div class="popup-box">
+
+            <div *ngIf="popupTitle === 'Success'" class="success-icon">
+                ✓
+            </div>
+
+            <h4> {{popupTitle}} </h4>
+            <p> {{popupMessage}}</p>
+
+            <div *ngIf="popupTitle === 'Delete Request'">
+                <button class="btn btn-danger me-2" (click)="confirmDelete()">
+                    Delete
+                </button>
+
+                <button class="btn btn-secondary" (click)="closePopup()">
+                    Cancel
+                </button>
+            </div>
+
+            <div *ngIf="popupTitle === 'Success'">
+                <button class="btn btn-primary" (click)="closePopup()">
+                    OK
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Comments Pop-up -->
+    <div class="popup-overlay" *ngIf="showCommentsPopup">
+        <div class="popup-box">
+
+            <h4 class="comments-title"> Comments Info </h4>
+
+            <div class="comment-section">
+                <p> <strong>Status:</strong> {{ approvalStatus }} </p>
+                <p> <strong>Manager Comments:</strong> {{ managerComments }} </p>
+            </div>
+
+            <button class="close-btn" (click)="showCommentsPopup=false">
+                &times;
+            </button>
+
+        </div>
+    </div>
+
+    <!-- Create Request Button -->
+    <div class="d-flex justify-content-between mb-3">
+        <button class="btn btn-success" routerLink="/create-request">
+            Create Travel Request
+        </button>
+    </div>
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Employee Name</th>
+                <th>Country</th>
+                <th>Travel Start Date</th>
+                <th>Travel End Date</th>
+                <th>Purpose</th>
+                <th>Risk Level</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr *ngFor="let item of paginatedRequests">
+                <td>{{user?.name}}</td>
+                <td>{{item.country}}</td>
+                <td>{{item.travelStartDate}}</td>
+                <td>{{item.travelEndDate}}</td>
+                <td>{{item.purpose}}</td>
+                <td>
+                    <span class="badge bg-info">
+                        {{item.riskLevel}}
+                    </span>
+                </td>
+
+                <td>
+                    <div class="status-tooltip-container" *ngIf="item.status === 'Submitted'">
+
+                        <span class="badge bg-warning"> Submitted </span>
+                        
+                        <span class="status-tooltip"> Pending for Approval </span>
+
+                    </div>
+
+                    <span class="badge bg-success" *ngIf="item.status==='Approved'">
+                        Approved
+                    </span>
+
+                    <span class="badge bg-danger" *ngIf="item.status==='Rejected'">
+                        Rejected
+                    </span>
+                </td>
+
+                <td>
+                    <button *ngIf="item.status === 'Submitted'" class="btn btn-primary btn-sm"
+                        [routerLink]="['/edit-request', item.id]">
+
+                        Edit
+
+                    </button>
+
+                    <button *ngIf="item.status === 'Submitted'" class="btn btn-danger btn-sm ms-2"
+                        (click)="openDeletePopup(item.id)">
+
+                        Delete
+
+                    </button>
+
+                    <!-- Approved / Rejected -->
+
+                    <div class="view-tooltip-container"
+                        *ngIf="item.status === 'Approved' || item.status === 'Rejected'">
+
+                        <button class="btn btn-info btn-sm view-btn" (click)="viewComments(item.id)">
+                            <i class="bi bi-eye-fill"></i>
+                        </button>
+
+                        <span class="custom-tooltip"> View </span>
+
+                    </div>
+
+                </td>
+            </tr>
+
+            <tr *ngIf=" requests.length===0">
+                <td colspan="8" class="text-center">
+                    No Travel Requests Found
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+
+    <div class="pagination-container">
+
+        <div class="record-info">
+            Showing
+            {{ startRecord }} to {{ endRecord }} of {{ requests.length }} entries
+        </div>
+
+        <div class="pagination-section">
+
+            <button class="page-btn" (click)="goToFirstPage()" [disabled]="currentPage === 1">
+                « First
+            </button>
+
+            <button class="page-btn" (click)="previousPage()" [disabled]="currentPage === 1">
+                ‹ Previous
+            </button>
+
+            <span class="page-number"> {{ currentPage }} </span>
+
+            <button class="page-btn" (click)="nextPage()" [disabled]="currentPage >= totalPages">
+                Next ›
+            </button>
+
+            <button class="page-btn" (click)="goToLastPage()" [disabled]="currentPage >= totalPages">
+                Last »
+            </button>
+
+        </div>
+
+    </div>
+</div>
+<app-footer></app-footer>
