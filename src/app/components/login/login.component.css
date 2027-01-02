@@ -120,6 +120,132 @@
     font-weight: 600;
 }
 
+/* ========================================
+   RESPONSIVE LOGIN PAGE
+======================================== */
+
+/* Large laptops and smaller desktops */
+@media (max-width: 1199.98px) {
+
+    .login-card {
+        width: 500px;
+        max-width: 48%;
+        padding: 35px;
+        left: 52%;
+    }
+
+    .login-title {
+        font-size: 34px;
+    }
+
+    .airpass-brand {
+        font-size: 36px;
+    }
+}
+
+/* Tablets */
+@media (max-width: 991.98px) {
+
+    .login-page {
+        height: auto;
+        min-height: calc(100vh - 70px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 20px;
+    }
+
+    .left-image {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        transform: none;
+    }
+
+    .background-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .login-card {
+        position: relative;
+        top: auto;
+        left: auto;
+        transform: none;
+        width: 100%;
+        max-width: 500px;
+        padding: 35px;
+        margin: 0 auto;
+    }
+
+    .login-title {
+        font-size: 32px;
+    }
+
+    .airpass-brand {
+        font-size: 34px;
+    }
+}
+
+
+/* Mobile devices */
+@media (max-width: 576px) {
+
+    .login-page {
+        min-height: calc(100vh - 70px);
+        padding: 25px 15px;
+    }
+
+    .login-card {
+        width: 100%;
+        max-width: 420px;
+        padding: 30px 22px;
+        border-radius: 4px;
+    }
+
+    .login-title {
+        font-size: 27px;
+        line-height: 1.3;
+        margin-bottom: 25px;
+    }
+
+    .airpass-brand {
+        font-size: 29px;
+    }
+
+    .input-wrapper label {
+        font-size: 14px;
+    }
+
+    .custom-input {
+        height: 45px;
+        font-size: 14px;
+    }
+
+    .validation-message {
+        font-size: 12px;
+    }
+
+    .login-footer {
+        margin-top: 15px;
+        text-align: right;
+    }
+
+    .login-btn {
+        width: 100px;
+        height: 45px;
+        font-size: 16px;
+    }
+
+    .login-error {
+        height: auto;
+        min-height: 1px;
+        overflow-wrap: anywhere;
+    }
+}
+
 /* Small mobile devices */
 @media (max-width: 375px) {
 
@@ -157,5 +283,7 @@
 @media (min-width: 1200px) {
     .login-card {
         max-width: calc(100% - 40px);
+    }
+}
     }
 }
