@@ -119,3 +119,43 @@
     font-size: 14px;
     font-weight: 600;
 }
+
+/* Small mobile devices */
+@media (max-width: 375px) {
+
+    .login-page {
+        padding: 20px 10px;
+    }
+
+    .login-card {
+        padding: 25px 15px;
+    }
+
+    .login-title {
+        font-size: 24px;
+    }
+
+    .airpass-brand {
+        font-size: 26px;
+    }
+
+    .custom-input {
+        height: 43px;
+    }
+
+    .login-btn {
+        width: 90px;
+        height: 43px;
+        font-size: 15px;
+    }
+}
+
+.login-card {
+    box-sizing: border-box;
+}
+
+@media (min-width: 1200px) {
+    .login-card {
+        max-width: calc(100% - 40px);
+    }
+}
